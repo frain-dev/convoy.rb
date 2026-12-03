@@ -232,7 +232,7 @@ module ConvoyApi
     end
 
     # List all subscriptions
-    # This endpoint fetches all the subscriptions
+    # List subscriptions. A row includes has_event_type_filters when a per-event-type filter has body, header, query, or path rules.
     # @param project_id [String] Project ID
     # @param [Hash] opts the optional parameters
     # @option opts [String] :direction 
@@ -249,7 +249,7 @@ module ConvoyApi
     end
 
     # List all subscriptions
-    # This endpoint fetches all the subscriptions
+    # List subscriptions. A row includes has_event_type_filters when a per-event-type filter has body, header, query, or path rules.
     # @param project_id [String] Project ID
     # @param [Hash] opts the optional parameters
     # @option opts [String] :direction 
