@@ -32,6 +32,9 @@ module ConvoyApi
 
     attr_accessor :function
 
+    # HasEventTypeFilters indicates whether the subscription list found a configured per-event-type rule.
+    attr_accessor :has_event_type_filters
+
     attr_accessor :name
 
     attr_accessor :project_id
@@ -81,6 +84,7 @@ module ConvoyApi
         :'endpoint_metadata' => :'endpoint_metadata',
         :'filter_config' => :'filter_config',
         :'function' => :'function',
+        :'has_event_type_filters' => :'has_event_type_filters',
         :'name' => :'name',
         :'project_id' => :'project_id',
         :'rate_limit_config' => :'rate_limit_config',
@@ -113,6 +117,7 @@ module ConvoyApi
         :'endpoint_metadata' => :'DatastoreEndpoint',
         :'filter_config' => :'DatastoreFilterConfiguration',
         :'function' => :'String',
+        :'has_event_type_filters' => :'Boolean',
         :'name' => :'String',
         :'project_id' => :'String',
         :'rate_limit_config' => :'DatastoreRateLimitConfiguration',
@@ -187,6 +192,10 @@ module ConvoyApi
         self.function = attributes[:'function']
       end
 
+      if attributes.key?(:'has_event_type_filters')
+        self.has_event_type_filters = attributes[:'has_event_type_filters']
+      end
+
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
@@ -248,6 +257,7 @@ module ConvoyApi
           endpoint_metadata == o.endpoint_metadata &&
           filter_config == o.filter_config &&
           function == o.function &&
+          has_event_type_filters == o.has_event_type_filters &&
           name == o.name &&
           project_id == o.project_id &&
           rate_limit_config == o.rate_limit_config &&
@@ -267,7 +277,7 @@ module ConvoyApi
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [alert_config, created_at, deleted_at, delivery_mode, device_metadata, endpoint_metadata, filter_config, function, name, project_id, rate_limit_config, retry_config, source_metadata, type, uid, updated_at].hash
+      [alert_config, created_at, deleted_at, delivery_mode, device_metadata, endpoint_metadata, filter_config, function, has_event_type_filters, name, project_id, rate_limit_config, retry_config, source_metadata, type, uid, updated_at].hash
     end
 
     # Builds the object from hash
